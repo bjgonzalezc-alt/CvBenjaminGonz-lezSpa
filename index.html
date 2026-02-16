@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV — Benjamín Josué González Cándido</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ================== TEMA NEÓN NARANJA/AMARILLO ================== */
+    :root{
+      --bg:#070111;
+      --panel:rgba(21,10,35,.9);
+      --card:rgba(15,10,30,.96);
+
+      --text:#fff7ed;
+      --muted:#fed7aa;
+
+      --accent:#fb923c;
+      --accent2:#facc15;
+      --accent3:#22d3ee;
+
+      --border:rgba(248,250,252,.35);
+      --shadow:0 24px 60px rgba(0,0,0,.9);
+
+      --grad-1: conic-gradient(
+        from 0deg at 50% 50%,
+        #fb923c,
+        #facc15,
+        #22d3ee,
+        #f97316,
+        #fb923c
+      );
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(80rem 50rem at 5% -10%, rgba(251,146,60,.32), transparent 60%),
+        radial-gradient(70rem 48rem at 110% 120%, rgba(250,204,21,.30), transparent 60%),
+        radial-gradient(90rem 55rem at 50% 120%, rgba(34,211,238,.18), transparent 60%),
+        linear-gradient(135deg,#020617 0%,#020012 40%,#050114 60%,#020617 100%);
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+      padding:26px 14px 34px;
+      line-height:1.5;
+      overflow-x:hidden;
+      background-attachment:fixed;
+      font-size:13px;
+    }
+
+    .back-aura{
+      position:fixed;
+      inset:-20vh -20vw auto auto;
+      width:55vw;height:55vh;
+      z-index:-1;
+      filter:blur(90px) saturate(160%);
+      opacity:.8;
+      background:radial-gradient(closest-side, rgba(251,146,60,.55), transparent 60%);
+      animation:float 18s ease-in-out infinite alternate;
+      mix-blend-mode:screen;
+    }
+    .back-aura.b2{
+      inset:auto auto -25vh -18vw;
+      width:48vw;height:48vh;
+      background:radial-gradient(closest-side, rgba(250,204,21,.55), transparent 60%);
+      animation-duration:22s;
+    }
+    @keyframes float{
+      0%{transform:translate3d(0,0,0) scale(1)}
+      100%{transform:translate3d(3vw,-3vh,0) scale(1.08)}
+    }
+
+    .wrap{max-width:1100px;margin:auto}
+
+    /* ===== Encabezado ===== */
+    .hero{
+      position:relative;
+      display:grid;
+      grid-template-columns:180px 1fr auto;
+      gap:18px;
+      align-items:center;
+      padding:18px 20px;
+      background:
+        linear-gradient(135deg, rgba(30,64,175,.25), rgba(15,23,42,.65)),
+        var(--panel);
+      border:1px solid var(--border);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      isolation:isolate;
+      backdrop-filter:blur(20px);
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius:26px;
+      z-index:-1;
+      background:var(--grad-1);
+      filter:blur(14px) saturate(180%);
+      opacity:.75;
+      animation: spin 13s linear infinite;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      padding:2px;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .avatar{
+      width:180px;height:180px;
+      border-radius:20px;
+      overflow:hidden;
+      border:1px solid rgba(248,250,252,.85);
+      box-shadow:
+        0 0 0 3px rgba(250,204,21,.55),
+        0 22px 40px rgba(0,0,0,.95),
+        0 0 40px -6px rgba(251,146,60,.85);
+      background:
+        radial-gradient(120px 120px at 70% 20%, rgba(251,146,60,.30), transparent 60%),
+        radial-gradient(160px 160px at 20% 100%, rgba(250,204,21,.22), transparent 60%),
+        #020617;
+      display:flex;align-items:center;justify-content:center;
+      position:relative;
+    }
+    .avatar::after{
+      content:"";
+      position:absolute;inset:0;
+      border-radius:20px;
+      background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(15,23,42,.35));
+      mix-blend-mode:screen;
+      pointer-events:none;
+    }
+    .avatar img{
+      width:100%;height:100%;
+      object-fit:cover;display:block;
+      opacity:0;
+      animation:fade .7s ease .05s forwards;
+    }
+    @keyframes fade{to{opacity:1}}
+
+    h1{
+      margin:0;
+      font-family:'Playfair Display',serif;
+      font-size:clamp(28px,3.9vw,42px);
+      line-height:1.05;
+      letter-spacing:.03em;
+      color:#fffbeb;
+      text-shadow:
+        0 0 16px rgba(251,146,60,.7),
+        0 0 30px rgba(0,0,0,.9);
+    }
+    .subtitle{
+      color:#fed7aa;
+      margin-top:4px;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-size:10px;
+    }
+
+    .contact{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:6px;
+      align-items:center;
+      color:#fffbeb;
+      font-weight:700;
+      justify-items:end;
+      font-size:12px;
+    }
+    .tag{
+      background:linear-gradient(180deg, rgba(15,23,42,.95), rgba(15,23,42,.99));
+      border:1px solid rgba(248,250,252,.6);
+      padding:6px 10px;
+      border-radius:999px;
+      text-decoration:none;
+      color:inherit;
+      white-space:nowrap;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      box-shadow:0 0 0 1px rgba(15,23,42,.8), 0 0 18px rgba(15,23,42,.9);
+      position:relative;
+      overflow:hidden;
+    }
+    .tag::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(120deg, transparent 0%, rgba(255,255,255,.35) 40%, transparent 80%);
+      transform:translateX(-120%);
+      opacity:0;
+    }
+    .tag:hover::after{animation:shine 0.9s ease-out forwards;}
+    @keyframes shine{
+      0%{transform:translateX(-120%);opacity:0}
+      30%{opacity:.9}
+      100%{transform:translateX(120%);opacity:0}
+    }
+
+    .btn{
+      background:linear-gradient(135deg,#fb923c 0%, #facc15 45%, #22d3ee 100%);
+      border:0;
+      border-radius:14px;
+      padding:7px 14px;
+      color:#020617;
+      font-weight:900;
+      cursor:pointer;
+      box-shadow:
+        0 10px 24px rgba(251,146,60,.55),
+        0 0 26px rgba(250,204,21,.7);
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      font-size:10px;
+    }
+
+    /* ===== Contenido ===== */
+    .grid{
+      display:grid;
+      grid-template-columns:320px 1fr;
+      gap:18px;
+      margin-top:18px;
+      align-items:flex-start;
+    }
+
+    .card{
+      background:
+        radial-gradient(circle at 0 0, rgba(251,146,60,.18), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(250,204,21,.16), transparent 65%),
+        linear-gradient(180deg, rgba(15,23,42,.97), rgba(15,23,42,.99));
+      border:1px solid rgba(248,250,252,.35);
+      border-radius:18px;
+      padding:14px 16px;
+      box-shadow:var(--shadow);
+      position:relative;
+      backdrop-filter:blur(16px);
+      overflow:hidden;
+    }
+
+    .card::after{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background-image:
+        linear-gradient(120deg, rgba(248,250,252,.08) 1px, transparent 1px);
+      background-size:26px 26px;
+      opacity:.18;
+      pointer-events:none;
+      mix-blend-mode:soft-light;
+    }
+
+    h2{
+      text-transform:uppercase;
+      font-size:11px;
+      letter-spacing:1.8px;
+      margin:0 0 8px 0;
+      background:linear-gradient(90deg, #fb923c, #facc15, #22d3ee);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      filter: drop-shadow(0 0 5px rgba(251,146,60,.6));
+      position:relative;
+      z-index:1;
+    }
+
+    .section{position:relative;z-index:1;margin-top:6px;}
+
+    .kv{
+      width:100%;
+      border-collapse:collapse;
+      font-size:12px;
+      position:relative;
+      z-index:1;
+    }
+    .kv th,.kv td{
+      padding:4px 6px;
+      border-bottom:1px dashed rgba(248,250,252,.35);
+      vertical-align:top;
+    }
+    .kv th{
+      color:var(--muted);
+      font-weight:600;
+      width:40%;
+      font-size:11.5px;
+    }
+    .kv td{
+      font-weight:700;
+      color:#fffbeb;
+    }
+
+    .badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      position:relative;
+      z-index:1;
+    }
+    .badge{
+      background:radial-gradient(circle at 0 0, rgba(251,146,60,.28), rgba(15,23,42,.98));
+      border:1px solid rgba(248,250,252,.7);
+      border-radius:999px;
+      padding:4px 8px;
+      font-size:11px;
+      box-shadow:
+        inset 0 0 16px rgba(251,146,60,.4),
+        0 0 14px rgba(15,23,42,1);
+      white-space:nowrap;
+    }
+
+    .timeline{
+      display:flex;
+      flex-direction:column;
+      gap:5px;
+      position:relative;
+      z-index:1;
+      font-size:12px;
+    }
+    .t-item{
+      position:relative;
+      padding-left:14px;
+    }
+    .t-item::before{
+      content:''; 
+      position:absolute;
+      left:0;top:7px;
+      width:7px;height:7px;
+      border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #fb923c);
+      box-shadow:
+        0 0 0 2px rgba(251,146,60,.4),
+        0 0 14px rgba(251,146,60,.8);
+    }
+    .t-title{font-weight:800;font-size:12px;}
+    .t-sub{
+      color:var(--muted);
+      font-size:11px;
+      margin-top:1px;
+    }
+    .t-body{margin-top:2px}
+    .t-body ul{
+      margin:2px 0 0 14px;
+      padding-left:0;
+      font-size:11.5px;
+    }
+    .t-body li{margin-bottom:2px}
+
+    .refs{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:6px;
+      font-size:11px;
+    }
+    .ref-card{
+      border:1px dashed rgba(248,250,252,.75);
+      border-radius:10px;
+      padding:6px;
+      background:linear-gradient(180deg, rgba(15,23,42,.99), rgba(15,23,42,.96));
+      color:#fffbeb;
+      box-shadow:0 6px 16px rgba(15,23,42,.9);
+    }
+    .muted{color:var(--muted);font-size:10px}
+
+    /* ===== Derecha tipo tablero ===== */
+    .right-column{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .info-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:8px;
+    }
+    .info-card{
+      background:linear-gradient(145deg, rgba(15,23,42,.98), rgba(30,41,59,.96));
+      border-radius:12px;
+      border:1px solid rgba(248,250,252,.45);
+      padding:8px 10px;
+      font-size:11.5px;
+      box-shadow:0 8px 18px rgba(15,23,42,.9);
+    }
+    .info-card-title{
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      margin-bottom:3px;
+      color:#fed7aa;
+    }
+
+    .right-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:8px;
+    }
+
+    .right-card{
+      background:linear-gradient(180deg, rgba(15,23,42,.98), rgba(15,23,42,.99));
+      border-radius:14px;
+      border:1px solid rgba(248,250,252,.35);
+      padding:8px 10px;
+      box-shadow:0 10px 22px rgba(15,23,42,.9);
+    }
+    .right-card h2{margin-bottom:4px;font-size:11px;}
+    .right-card p{margin:0;font-size:11.5px;}
+
+    .right-card.full{
+      grid-column:1 / -1;
+    }
+
+    .right-card.message-card{
+      background:linear-gradient(135deg, rgba(251,146,60,.22), rgba(250,204,21,.24));
+      box-shadow:
+        inset 0 0 20px rgba(251,146,60,.18),
+        0 10px 22px rgba(15,23,42,.9);
+    }
+
+    /* ============= VIDEO / IMAGEN PROYECTOS  ============= */
+    .project-video{
+      border:1px solid rgba(248,250,252,.35);
+      border-radius:12px;
+      box-shadow:0 8px 18px rgba(15,23,42,.9);
+      background:rgba(15,23,42,.9);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:10px;
+      gap:6px;
+    }
+    .project-video iframe{
+      display:block;
+      width:100%;
+      max-width:100%;
+      height:260px;
+      border-radius:10px;
+      border:0;
+      background:#000;
+    }
+    .project-video a,
+    .project-image a{
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      color:#facc15;
+      text-decoration:none;
+      opacity:.85;
+    }
+    .project-video a:hover,
+    .project-image a:hover{
+      opacity:1;
+      text-decoration:underline;
+    }
+
+    .project-image{
+      position:relative;
+      border:1px solid rgba(248,250,252,.35);
+      border-radius:12px;
+      box-shadow:0 8px 18px rgba(15,23,42,.9);
+      background:rgba(15,23,42,.9);
+      padding:10px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:6px;
+    }
+    .project-image img{
+      width:100%;
+      border-radius:10px;
+      border:0;
+      display:block;
+      object-fit:cover;
+      background:#000;
+    }
+    .fullscreen-btn{
+      position:absolute;
+      top:8px;
+      right:8px;
+      border:0;
+      border-radius:999px;
+      padding:3px 6px;
+      font-size:11px;
+      cursor:pointer;
+      background:rgba(15,23,42,.95);
+      color:#facc15;
+      box-shadow:0 0 0 1px rgba(248,250,252,.35);
+    }
+    .fullscreen-btn:hover{
+      background:rgba(250,204,21,.2);
+    }
+    /* ============================================================= */
+
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr; text-align:center}
+      .grid{grid-template-columns:1fr}
+      .contact{justify-items:center}
+      .avatar{margin:0 auto}
+      .info-grid{grid-template-columns:1fr}
+      .right-grid{grid-template-columns:1fr}
+    }
+
+    /* En pantallas pequeñas ocultamos el iframe,
+       pero dejamos el botón de "ABRIR EN GOOGLE DRIVE" */
+    @media (max-width:720px){
+      .project-video iframe{
+        display:none;
+      }
+    }
+
+    /* ===== Impresión ===== */
+@media print{
+  @page{
+    margin:16mm;
+  }
+
+  /* Centro real del documento dentro de la hoja */
+  body{
+    background:#fff;
+    color:#111;
+    padding:0;
+    font-size:11px;
+
+    /* 👇 centra el contenido del PDF */
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+  }
+
+  .back-aura{display:none}
+
+  .hero,
+  .card,
+  .right-card,
+  .info-card{
+    box-shadow:none;
+    border:1px solid #dbeafe;
+    background:#fff;
+  }
+
+  .hero::before,
+  .card::after{
+    display:none;
+  }
+
+  .btn{display:none}
+  .tag,.badge{box-shadow:none}
+  .subtitle{color:#374151}
+
+  /* una sola columna al imprimir */
+  .grid{
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+
+  /* ✅ quitamos el empuje de 30mm para que la 1ra hoja se vea más llena */
+  .wrap{
+    margin:0 auto;
+    width:100%;
+    max-width:190mm; /* ancho tipo A4 con márgenes */
+  }
+
+  /* header más centrado visualmente en PDF */
+  .hero{
+    text-align:center;
+  }
+  .contact{
+    justify-items:center;
+  }
+
+  h1{color:#0f172a;text-shadow:none}
+
+  h2{
+    -webkit-background-clip:initial;
+    background:initial;
+    color:#b45309;
+    filter:none;
+  }
+
+  .kv th,
+  .kv td{
+    border-bottom:1px solid #e5e7eb;
+    color:#111;
+  }
+
+  .ref-card{
+    border-color:#e5e7eb;
+    background:#fff;
+    color:#111;
+    box-shadow:none;
+  }
+
+  .project-video,
+  .project-image{
+    display:none;
+  }
+
+  /* 👇 en impresión tu texto debe ser oscuro (no blanco) */
+  .idiomas-text{
+    margin:0;
+    font-size:12px;
+    font-weight:700;
+    color:#111;
+    line-height:1.45;
+  }
+
+  /* ========= EVITAR CORTES FEOS DENTRO DE LOS BLOQUES ========= */
+  header,
+  aside.card,
+  .right-card,
+  .info-card,
+  .section{
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="back-aura"></div>
+  <div class="back-aura b2"></div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="avatar" aria-label="Foto de perfil">
+        <img
+          id="fotoPerfil"
+          src="foto.jpg"
+          alt="Foto de perfil — Benjamín Josué González Cándido"
+          loading="lazy" decoding="async" referrerpolicy="no-referrer"
+          onerror="
+            if (!this.dataset.try1) {
+              this.dataset.try1 = 1;
+              this.src='https://drive.google.com/uc?id=1Rhl4iKJH94Ry1hYxRAJlaD-6M_AJ84sx&export=view';
+            } else if (!this.dataset.try2) {
+              this.dataset.try2 = 1;
+              this.src='https://drive.google.com/uc?export=download&id=1Rhl4iKJH94Ry1hYxRAJlaD-6M_AJ84sx';
+            } else if (!this.dataset.try3) {
+              this.dataset.try3 = 1;
+              this.src='https://drive.google.com/thumbnail?id=1Rhl4iKJH94Ry1hYxRAJlaD-6M_AJ84sx&sz=w1000';
+            } else {
+              this.style.display='none';
+              this.parentElement.style.background='linear-gradient(135deg,#020617,#020617)';
+              this.parentElement.title='No se pudo cargar la imagen';
+            }
+          ">
+      </div>
+
+      <div>
+        <h1>Benjamín Josué González Cándido</h1>
+        <div class="subtitle">5to. semestre de Ingeniería en Sistemas y CC de la Computación</div>
+      </div>
+
+      <div class="contact">
+        <a class="tag" href="mailto:bennygonza2004@gmail.com">✉ bennygonza2004@gmail.com</a>
+        <a class="tag" href="tel:+50245495038">📱 +502 4549-5038</a>
+        <span class="tag">📍 San Lucas Sacatepéquez, Guatemala</span>
+        <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- IZQUIERDA -->
+      <aside class="card">
+        <div class="section">
+          <h2>Datos personales</h2>
+          <table class="kv">
+            <tr><th>DPI</th><td>3019275290101</td></tr>
+            <tr><th>Estado civil</th><td>Soltero</td></tr>
+            <tr><th>Nacionalidad</th><td>Guatemalteco</td></tr>
+            <tr><th>Dirección</th><td>calle principal de pachali sector 2 lote 28. Santiago Sacatepéquez.</td></tr>
+            <tr><th>Teléfonos</th><td>Residencia: 4549-5038 · Celular: 4549-5038</td></tr>
+          </table>
+        </div>
+
+<div class="section">
+  <h2>Idiomas</h2>
+  <table class="kv">
+    <tr><th>Español</th><td>Nativo</td></tr>
+    <tr><th>Inglés</th><td>B2, hablado y escrito con nivel alto en fluidez.</td></tr>
+  </table>
+</div>
+
+
+
+        <div class="section">
+          <h2>Fortalezas</h2>
+          <div class="badges">
+            <span class="badge">Atención al cliente</span>
+            <span class="badge">Resolución de problemas</span>
+            <span class="badge">Liderazgo</span>
+            <span class="badge">Mejora de procesos</span>
+            <span class="badge">Trabajo bajo presión</span>
+            <span class="badge">Coaching</span>
+            <span class="badge">Trabajo en Equipo</span>
+            <span class="badge">Autoaprendizaje</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Habilidades técnicas</h2>
+          <table class="kv">
+            <tr><th>Lenguajes</th><td>Python, Java, JavaScript, C#</td></tr>
+            <tr><th>Web</th><td>HTML, CSS, JS, React básico, Node.js básico</td></tr>
+            <tr><th>Bases de datos</th><td>MySQL, PostgreSQL, SQL Server</td></tr>
+            <tr><th>Sistemas</th><td>Linux, Windows, Git/GitHub</td></tr>
+            <tr><th>Seguridad</th><td>Fundamentos de hacking ético y OWASP básico</td></tr>
+          </table>
+        </div>
+      </aside>
+
+      <!-- DERECHA -->
+      <section class="right-column">
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-card-title">Perfil</div>
+            <div class="info-card-body">
+              Estudiante de Ingeniería en Sistemas enfocado en desarrollo, bases de datos y seguridad. Trabajo en equipo, aprendizaje rápido y orientación a resultados.
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-title">Áreas clave</div>
+            <div class="info-card-body">
+              Desarrollo web · Modelado de BD · Controles de seguridad básicos · Soporte al usuario final.
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-title">Idiomas</div>
+            <div class="info-card-body">
+              Español nativo · Inglés B2, hablado y escrito con nivel alto en fluidez.
+            </div>
+          </div>
+        </div>
+
+        <div class="right-grid">
+          <article class="right-card message-card">
+            <h2>Resumen profesional</h2>
+            <p>
+Interés principal en el desarrollo de software, la administración de bases de datos y la ciberseguridad. Cuento con experiencia en proyectos académicos y 
+colaboraciones con empresas, desarrollando sitios web conectados a bases de datos MySQL, PostgreSQL y SQL Server, así como APIs funcionales en PHP. Manejo JavaScript 
+para desarrollo web y he trabajado en proyectos móviles utilizando Android Studio. También cuento con experiencia en máquinas virtuales para entornos de prueba y despliegue, 
+aplicando buenas prácticas de autenticación, cifrado de información y configuración segura en sistemas Linux.
+            </p>
+          </article>
+
+          <article class="right-card">
+            <h2>Experiencia</h2>
+            <div class="timeline">
+              <div class="t-item">
+                <div class="t-title">Everise — Humana Pharmacy</div>
+                <div class="t-sub">Agente · SME — Nov 2023 · Actualidad</div>
+                <div class="t-body">
+                  <ul>
+                    <li>Soporte a usuarios de seguros con foco en experiencia y calidad.</li>
+                    <li>Coaching a equipo (~10 personas) y apoyo directo a KPIs.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="t-item">
+                <div class="t-title">Alorica — Walmart / T-Mobile</div>
+                <div class="t-sub">Soporte y ventas — Oct 2022 · Dic 2022 / Nov 2023</div>
+                <div class="t-body">
+                  <ul>
+                    <li>Ventas de líneas y seguimiento de envíos.</li>
+                    <li>Manejo de información sensible en múltiples plataformas.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="right-card">
+            <h2>Proyectos relevantes</h2>
+            <div class="timeline">
+
+              <div class="t-item">
+                <div class="t-title">Sistema web de inventario</div>
+                <div class="t-sub">HTML, CSS, JavaScript, Java, MySQL</div>
+                <div class="t-body">
+                  <ul>
+                    <li>Diseño completo del modelo de base de datos para productos, movimientos y usuarios.</li>
+                    <li>Desarrollo de un sistema CRUD para el control de entradas, salidas y existencias.</li>
+                    <li>Implementación de validaciones, búsqueda dinámica y generación automática de reportes.</li>
+                    <li>Integración con Java para procesar datos y manejar la lógica del sistema.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="t-item">
+                <div class="t-title">Servidor con login, API y roles de usuario</div>
+                <div class="t-sub">PHP, MySQL, SQL Server, PostgreSQL, XAMPP, Postman</div>
+                <div class="t-body">
+                  <ul>
+                    <li>Desarrollo de una API REST con PHP para operaciones CRUD seguras y estructuradas.</li>
+                    <li>Autenticación con manejo de sesiones, hashing de contraseñas y sanitización de datos.</li>
+                    <li>Implementación de roles (admin/usuario) con control de permisos en cada endpoint.</li>
+                    <li>Pruebas completas con Postman y conexión a múltiples motores de BD.</li>
+                    <li>Versión del sistema montada en máquinas virtuales para pruebas y despliegue.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="t-item">
+                <div class="t-title">Aplicación móvil básica en Android Studio</div>
+                <div class="t-sub">Java, Android Studio, SQLite</div>
+                <div class="t-body">
+                  <ul>
+                    <li>Creación de pantallas, manejo de actividades e implementación de navegación.</li>
+                    <li>Registro y almacenamiento local con SQLite.</li>
+                    <li>Interfaz optimizada para dispositivos móviles de gama media.</li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </article>
+
+          <!-- PROYECTOS: VIDEO ARRIBA, IMAGEN ABAJO -->
+          <article class="right-card">
+            <h2>Proyectos</h2>
+
+            <!-- Video -->
+            <div class="project-video">
+              <!-- Vista embebida (PC / pantallas grandes) -->
+              <iframe
+                src="https://drive.google.com/file/d/1e8mdlEgEby3IZnkLzH2zwDfoGk4vyQbK/preview"
+                allow="autoplay; fullscreen"
+                allowfullscreen
+              ></iframe>
+
+              <!-- Botón para abrir el video directo en Drive (sirve también en celular) -->
+              <a href="https://drive.google.com/file/d/1e8mdlEgEby3IZnkLzH2zwDfoGk4vyQbK/view?usp=sharing"
+                 target="_blank" rel="noopener noreferrer">
+                ABRIR EN GOOGLE DRIVE
+              </a>
+            </div>
+
+            <!-- Imagen (debajo del video) -->
+            <div class="project-image" style="margin-top:12px;">
+              <!-- Botón pantalla completa -->
+              <button type="button" class="fullscreen-btn" onclick="verImagenPantallaCompleta()">⤢</button>
+
+              <img
+                id="imgProyecto"
+                src="https://drive.google.com/uc?id=16e2IEp8LCB57wPazwEj32qfVF03QVd21&export=view"
+                alt="Imagen del proyecto — Inventario y servidor"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                onerror="
+                  if (!this.dataset.try1) {
+                    this.dataset.try1 = 1;
+                    this.src='https://drive.google.com/uc?export=download&id=16e2IEp8LCB57wPazwEj32qfVF03QVd21';
+                  } else if (!this.dataset.try2) {
+                    this.dataset.try2 = 1;
+                    this.src='https://drive.google.com/thumbnail?id=16e2IEp8LCB57wPazwEj32qfVF03QVd21&sz=w1000';
+                  } else {
+                    this.style.display='none';
+                    this.parentElement.innerHTML = '<p style=&quot;font-size:11px;color:#fed7aa;text-align:center;margin:4px 0;&quot;>No se pudo cargar la imagen, pero puedes verla en Google Drive.</p>';
+                  }
+                ">
+              <a href="https://drive.google.com/file/d/16e2IEp8LCB57wPazwEj32qfVF03QVd21/view?usp=sharing"
+                 target="_blank" rel="noopener noreferrer">
+                VER IMAGEN EN GOOGLE DRIVE
+              </a>
+            </div>
+          </article>
+
+          <!-- EDUCACIÓN ABAJO -->
+          <article class="right-card">
+            <h2>Educación</h2>
+            <div class="timeline">
+              <div class="t-item">
+                <div class="t-title">Universidad San Pablo de Guatemala</div>
+                <div class="t-sub">Ing. en Sistemas y CC. de la Computación — Ene 2024 · Actualidad · 5to semestre de la carrera</div>
+              </div>
+              <div class="t-item">
+                <div class="t-title">Centro Educativo Getsemaní</div>
+                <div class="t-sub">Bachillerato en Computación — Ene 2022 · Oct 2023</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="right-card">
+            <h2>Certificaciones & cursos</h2>
+            <table class="kv">
+              <tr><th>Project Management Foundations</th><td>LinkedIn Learning — Feb 2025</td></tr>
+              <tr><th>Mindfulness</th><td>LinkedIn Learning — Feb 2025</td></tr>
+              <tr><th>Communications within Teams</th><td>LinkedIn Learning — Feb 2025</td></tr>
+              <tr><th>Communication Foundations</th><td>LinkedIn Learning — Feb 2025</td></tr>
+            </table>
+          </article>
+
+          <article class="right-card full">
+            <h2>Referencias</h2>
+            <div class="refs">
+              <div class="ref-card"><strong>Alma Aguilar</strong><br>Everise, S.A.<br><span class="muted">Tel: 5562 6327</span></div>
+              <div class="ref-card"><strong>Jeff Lara</strong><br>Everise, S.A.<br><span class="muted">Tel: 4120 4614</span></div>
+              <div class="ref-card"><strong>Blanca Vásquez</strong><br>Everise, S.A.<br><span class="muted">Tel: 3156 3155</span></div>
+              <div class="ref-card"><strong>Lic. Josué Mizraim Valleau Cordón</strong><br>Inmobiliaria Valleau<br><span class="muted">Tel: 5516 7232</span></div>
+              <div class="ref-card"><strong>Ing. Josue Soto</strong><br>Palo Blanco<br><span class="muted">Tel: 5624 2364</span></div>
+              <div class="ref-card"><strong>Mec. José Marín</strong><br>Mecánico Aeronáutico<br><span class="muted">Tel: 5528 7972</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function verImagenPantallaCompleta() {
+      var img = document.getElementById('imgProyecto');
+      if (!img) return;
+
+      if (img.requestFullscreen) {
+        img.requestFullscreen();
+      } else if (img.webkitRequestFullscreen) { // Safari
+        img.webkitRequestFullscreen();
+      } else if (img.msRequestFullscreen) { // IE/Edge viejos
+        img.msRequestFullscreen();
+      }
+    }
+  </script>
+</body>
+</html>
