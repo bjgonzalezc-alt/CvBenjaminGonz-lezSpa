@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CV — Benjamín Josué González Cándido</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
   <style>
     /* ================== TEMA NEÓN NARANJA/AMARILLO ================== */
     :root{
@@ -246,8 +247,7 @@
       content:"";
       position:absolute;
       inset:-40%;
-      background-image:
-        linear-gradient(120deg, rgba(248,250,252,.08) 1px, transparent 1px);
+      background-image:linear-gradient(120deg, rgba(248,250,252,.08) 1px, transparent 1px);
       background-size:26px 26px;
       opacity:.18;
       pointer-events:none;
@@ -325,7 +325,7 @@
       padding-left:14px;
     }
     .t-item::before{
-      content:''; 
+      content:'';
       position:absolute;
       left:0;top:7px;
       width:7px;height:7px;
@@ -365,7 +365,7 @@
     }
     .muted{color:var(--muted);font-size:10px}
 
-    /* ===== Derecha tipo tablero ===== */
+    /* ===== Columna derecha ===== */
     .right-column{
       display:flex;
       flex-direction:column;
@@ -408,11 +408,7 @@
     }
     .right-card h2{margin-bottom:4px;font-size:11px;}
     .right-card p{margin:0;font-size:11.5px;}
-
-    .right-card.full{
-      grid-column:1 / -1;
-    }
-
+    .right-card.full{grid-column:1 / -1;}
     .right-card.message-card{
       background:linear-gradient(135deg, rgba(251,146,60,.22), rgba(250,204,21,.24));
       box-shadow:
@@ -420,7 +416,7 @@
         0 10px 22px rgba(15,23,42,.9);
     }
 
-    /* ============= VIDEO / IMAGEN PROYECTOS  ============= */
+    /* ============= VIDEO / IMAGEN PROYECTOS ============= */
     .project-video{
       border:1px solid rgba(248,250,252,.35);
       border-radius:12px;
@@ -493,7 +489,6 @@
     .fullscreen-btn:hover{
       background:rgba(250,204,21,.2);
     }
-    /* ============================================================= */
 
     @media (max-width:920px){
       .hero{grid-template-columns:1fr; text-align:center}
@@ -504,123 +499,196 @@
       .right-grid{grid-template-columns:1fr}
     }
 
-    /* En pantallas pequeñas ocultamos el iframe,
-       pero dejamos el botón de "ABRIR EN GOOGLE DRIVE" */
     @media (max-width:720px){
-      .project-video iframe{
-        display:none;
-      }
+      .project-video iframe{display:none;}
     }
 
-    /* ===== Impresión ===== */
+/* ===================== PRINT (PDF) ===================== */
 @media print{
-  @page{
-    margin:16mm;
+  @page{ margin:16mm; }
+
+  html, body{
+    background:#fff !important;
+    margin:0 !important;
+    padding:0 !important;
+    font-size:11px !important;
+    line-height:1.45 !important;
+    -webkit-print-color-adjust:exact !important;
+    print-color-adjust:exact !important;
+    color-adjust:exact !important;
+    color:#111 !important;
   }
 
-  /* Centro real del documento dentro de la hoja */
-  body{
-    background:#fff;
-    color:#111;
-    padding:0;
-    font-size:11px;
+  .back-aura{ display:none !important; }
 
-    /* 👇 centra el contenido del PDF */
-    display:flex;
-    justify-content:center;
-    align-items:flex-start;
+  .wrap{
+    margin:0 auto !important;
+    width:100% !important;
+    max-width:190mm !important;
   }
 
-  .back-aura{display:none}
+  /* Botón no en PDF */
+  .btn{ display:none !important; }
 
+  /* Deja todo en 1 columna */
+  .grid{
+    display:block !important;
+    margin-top:14px !important;
+  }
+
+  /* Tarjetas blancas */
   .hero,
   .card,
   .right-card,
   .info-card{
-    box-shadow:none;
-    border:1px solid #dbeafe;
-    background:#fff;
+    background:#fff !important;
+    border:1px solid #e5e7eb !important;
+    box-shadow:none !important;
+    backdrop-filter:none !important;
+    -webkit-backdrop-filter:none !important;
   }
 
+  /* Quitar efectos/overlays */
   .hero::before,
+  .hero::after,
   .card::after{
-    display:none;
+    display:none !important;
+    content:none !important;
   }
 
-  .btn{display:none}
-  .tag,.badge{box-shadow:none}
-  .subtitle{color:#374151}
-
-  /* una sola columna al imprimir */
-  .grid{
-    grid-template-columns:1fr;
-    gap:10px;
+  /* ===== BAJAR UN POCO PRIMERA PAGINA ===== */
+  header.hero{
+    margin-top:60mm !important;
+    text-align:center !important;
   }
 
-  /* ✅ quitamos el empuje de 30mm para que la 1ra hoja se vea más llena */
-  .wrap{
-    margin:0 auto;
-    width:100%;
-    max-width:190mm; /* ancho tipo A4 con márgenes */
-  }
-
-  /* header más centrado visualmente en PDF */
-  .hero{
-    text-align:center;
-  }
   .contact{
-    justify-items:center;
+    justify-items:center !important;
+    align-items:center !important;
   }
 
-  h1{color:#0f172a;text-shadow:none}
+  /* Nombre y subtítulo visibles */
+  h1{
+    color:#0f172a !important;
+    text-shadow:none !important;
+  }
+  .subtitle{
+    color:#374151 !important;
+  }
 
+  /* Títulos secciones (H2) */
   h2{
-    -webkit-background-clip:initial;
-    background:initial;
-    color:#b45309;
-    filter:none;
+    color:#b45309 !important;
+    background:none !important;
+    -webkit-background-clip:initial !important;
+    background-clip:initial !important;
+    filter:none !important;
+    text-shadow:none !important;
   }
 
+  /* Contenido negro */
+  .card *,
+  .right-card *,
+  .info-card *{
+    color:#111 !important;
+  }
+
+  .card h2,
+  .right-card h2,
+  .info-card h2{
+    color:#b45309 !important;
+  }
+
+  /* ✅ 1) PERFIL / ÁREAS CLAVE / IDIOMAS: MISMO COLOR QUE HABILIDADES TÉCNICAS */
+  .info-card-title{
+    color:#b45309 !important;     /* igual que h2 */
+    font-weight:900 !important;
+  }
+
+  /* (por si algún navegador lo sobreescribe por el selector .info-card *) */
+  .info-card .info-card-title{
+    color:#b45309 !important;
+  }
+
+  /* Tabla */
+  .kv{
+    font-size:11.5px !important;
+  }
   .kv th,
   .kv td{
-    border-bottom:1px solid #e5e7eb;
-    color:#111;
+    border-bottom:1px solid #e5e7eb !important;
+    padding:7px 10px !important;
+    color:#111 !important;
+  }
+  .kv th{
+    width:34% !important;
+    font-weight:900 !important;
+    text-align:center !important;
+  }
+  .kv td{
+    font-weight:800 !important;
   }
 
+  /* ✅ 2) FORTALEZAS: DEGRADADO ATARDECER SUAVE + LETRAS NEGRAS */
+  .badges{
+    gap:10px !important;
+  }
+
+  .badge{
+    background:linear-gradient(135deg,#fde68a,#fdba74) !important; /* amarillo suave -> naranja suave */
+    border:1px solid #e7e5e4 !important;
+    border-radius:999px !important;
+    padding:7px 14px !important;
+    font-size:11px !important;
+    font-weight:900 !important;
+    color:#111 !important; /* letras negras SOLO en fortalezas */
+    box-shadow:none !important;
+  }
+
+  /* Tags contacto */
+  .tag{
+    background:#111827 !important;
+    color:#fff !important;
+    border:1px solid #e5e7eb !important;
+    box-shadow:none !important;
+  }
+
+  /* Referencias */
   .ref-card{
-    border-color:#e5e7eb;
-    background:#fff;
-    color:#111;
-    box-shadow:none;
+    background:#fff !important;
+    border:1px solid #e5e7eb !important;
+    color:#111 !important;
+    box-shadow:none !important;
+  }
+  .muted{
+    color:#6b7280 !important;
   }
 
+  /* No multimedia */
   .project-video,
   .project-image{
-    display:none;
+    display:none !important;
   }
 
-  /* 👇 en impresión tu texto debe ser oscuro (no blanco) */
-  .idiomas-text{
-    margin:0;
-    font-size:12px;
-    font-weight:700;
-    color:#111;
-    line-height:1.45;
-  }
-
-  /* ========= EVITAR CORTES FEOS DENTRO DE LOS BLOQUES ========= */
+  /* Evitar cortes */
   header,
   aside.card,
   .right-card,
   .info-card,
   .section{
-    page-break-inside:avoid;
-    break-inside:avoid;
+    page-break-inside:avoid !important;
+    break-inside:avoid !important;
+  }
+
+  /* Links */
+  a, a:visited{
+    color:inherit !important;
+    text-decoration:none !important;
   }
 }
-
   </style>
 </head>
+
 <body>
   <div class="back-aura"></div>
   <div class="back-aura b2"></div>
@@ -673,20 +741,18 @@
             <tr><th>DPI</th><td>3019275290101</td></tr>
             <tr><th>Estado civil</th><td>Soltero</td></tr>
             <tr><th>Nacionalidad</th><td>Guatemalteco</td></tr>
-            <tr><th>Dirección</th><td>calle principal de pachali sector 2 lote 28. Santiago Sacatepéquez.</td></tr>
+            <tr><th>Dirección</th><td>calle principal de pachali sector 2 lote 28. Santiago Sacatepéquez</td></tr>
             <tr><th>Teléfonos</th><td>Residencia: 4549-5038 · Celular: 4549-5038</td></tr>
           </table>
         </div>
 
-<div class="section">
-  <h2>Idiomas</h2>
-  <table class="kv">
-    <tr><th>Español</th><td>Nativo</td></tr>
-    <tr><th>Inglés</th><td>B2, hablado y escrito con nivel alto en fluidez.</td></tr>
-  </table>
-</div>
-
-
+        <div class="section">
+          <h2>Idiomas</h2>
+          <table class="kv">
+            <tr><th>Español</th><td>Nativo</td></tr>
+            <tr><th>Inglés</th><td>C1, hablado y escrito con nivel alto en fluidez.</td></tr>
+          </table>
+        </div>
 
         <div class="section">
           <h2>Fortalezas</h2>
@@ -732,7 +798,7 @@
           <div class="info-card">
             <div class="info-card-title">Idiomas</div>
             <div class="info-card-body">
-              Español nativo · Inglés B2, hablado y escrito con nivel alto en fluidez.
+              Español nativo · Inglés C1, hablado y escrito con nivel alto en fluidez.
             </div>
           </div>
         </div>
@@ -741,10 +807,10 @@
           <article class="right-card message-card">
             <h2>Resumen profesional</h2>
             <p>
-Interés principal en el desarrollo de software, la administración de bases de datos y la ciberseguridad. Cuento con experiencia en proyectos académicos y 
-colaboraciones con empresas, desarrollando sitios web conectados a bases de datos MySQL, PostgreSQL y SQL Server, así como APIs funcionales en PHP. Manejo JavaScript 
-para desarrollo web y he trabajado en proyectos móviles utilizando Android Studio. También cuento con experiencia en máquinas virtuales para entornos de prueba y despliegue, 
-aplicando buenas prácticas de autenticación, cifrado de información y configuración segura en sistemas Linux.
+              Interés principal en el desarrollo de software, la administración de bases de datos y la ciberseguridad. Cuento con experiencia en proyectos académicos y
+              colaboraciones con empresas, desarrollando sitios web conectados a bases de datos MySQL, PostgreSQL y SQL Server, así como APIs funcionales en PHP. Manejo JavaScript
+              para desarrollo web y he trabajado en proyectos móviles utilizando Android Studio. También cuento con experiencia en máquinas virtuales para entornos de prueba y despliegue,
+              aplicando buenas prácticas de autenticación, cifrado de información y configuración segura en sistemas Linux.
             </p>
           </article>
 
@@ -777,7 +843,6 @@ aplicando buenas prácticas de autenticación, cifrado de información y configu
           <article class="right-card">
             <h2>Proyectos relevantes</h2>
             <div class="timeline">
-
               <div class="t-item">
                 <div class="t-title">Sistema web de inventario</div>
                 <div class="t-sub">HTML, CSS, JavaScript, Java, MySQL</div>
@@ -816,33 +881,26 @@ aplicando buenas prácticas de autenticación, cifrado de información y configu
                   </ul>
                 </div>
               </div>
-
             </div>
           </article>
 
-          <!-- PROYECTOS: VIDEO ARRIBA, IMAGEN ABAJO -->
           <article class="right-card">
             <h2>Proyectos</h2>
 
-            <!-- Video -->
             <div class="project-video">
-              <!-- Vista embebida (PC / pantallas grandes) -->
               <iframe
                 src="https://drive.google.com/file/d/1e8mdlEgEby3IZnkLzH2zwDfoGk4vyQbK/preview"
                 allow="autoplay; fullscreen"
                 allowfullscreen
               ></iframe>
 
-              <!-- Botón para abrir el video directo en Drive (sirve también en celular) -->
               <a href="https://drive.google.com/file/d/1e8mdlEgEby3IZnkLzH2zwDfoGk4vyQbK/view?usp=sharing"
                  target="_blank" rel="noopener noreferrer">
                 ABRIR EN GOOGLE DRIVE
               </a>
             </div>
 
-            <!-- Imagen (debajo del video) -->
             <div class="project-image" style="margin-top:12px;">
-              <!-- Botón pantalla completa -->
               <button type="button" class="fullscreen-btn" onclick="verImagenPantallaCompleta()">⤢</button>
 
               <img
@@ -871,13 +929,12 @@ aplicando buenas prácticas de autenticación, cifrado de información y configu
             </div>
           </article>
 
-          <!-- EDUCACIÓN ABAJO -->
           <article class="right-card">
             <h2>Educación</h2>
             <div class="timeline">
               <div class="t-item">
                 <div class="t-title">Universidad San Pablo de Guatemala</div>
-                <div class="t-sub">Ing. en Sistemas y CC. de la Computación — Ene 2024 · Actualidad · 5to semestre de la carrera</div>
+                <div class="t-sub">Ing. en Sistemas y CC. de la Computación — Ene 2024 · Actualidad · 5to semestre</div>
               </div>
               <div class="t-item">
                 <div class="t-title">Centro Educativo Getsemaní</div>
@@ -919,9 +976,9 @@ aplicando buenas prácticas de autenticación, cifrado de información y configu
 
       if (img.requestFullscreen) {
         img.requestFullscreen();
-      } else if (img.webkitRequestFullscreen) { // Safari
+      } else if (img.webkitRequestFullscreen) {
         img.webkitRequestFullscreen();
-      } else if (img.msRequestFullscreen) { // IE/Edge viejos
+      } else if (img.msRequestFullscreen) {
         img.msRequestFullscreen();
       }
     }
